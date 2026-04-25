@@ -13,6 +13,7 @@ public class SetDemo {
         hashSetExample();
         linkedHashSetExample();
         treeSetExample();
+        setOperationsExample();
     }
 
     /**
@@ -80,6 +81,33 @@ public class SetDemo {
         descSet.add("Apple");
         descSet.add("Zebra");
         System.out.println("Descending TreeSet: " + descSet);
+        System.out.println();
+    }
+
+    /**
+     * SET OPERATIONS
+     * Demonstrates Union, Intersection, and Difference.
+     */
+    public static void setOperationsExample() {
+        System.out.println("--- Set Operations ---");
+        Set<Integer> set1 = new HashSet<>(List.of(1, 2, 3, 4, 5));
+        Set<Integer> set2 = new HashSet<>(List.of(4, 5, 6, 7, 8));
+
+        // --- Union (set1 U set2) ---
+        // To preserve original sets, we work on a copy.
+        Set<Integer> union = new HashSet<>(set1);
+        union.addAll(set2); // Adds all elements from set2 into the union set.
+        System.out.println("Union (set1 U set2): " + union);
+
+        // --- Intersection (set1 ∩ set2) ---
+        Set<Integer> intersection = new HashSet<>(set1);
+        intersection.retainAll(set2); // Retains only the elements present in both sets.
+        System.out.println("Intersection (set1 ∩ set2): " + intersection);
+
+        // --- Difference (set1 - set2) ---
+        Set<Integer> difference = new HashSet<>(set1);
+        difference.removeAll(set2); // Removes elements of set2 from the difference set.
+        System.out.println("Difference (set1 - set2): " + difference);
         System.out.println();
     }
 }

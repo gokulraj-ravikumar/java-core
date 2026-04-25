@@ -45,10 +45,15 @@ public class ArrayListDemo {
         // List from array (Fixed size)
         List<String> fromArr = Arrays.asList("A", "B", "C");
 
+        // Immutable List (Java 9+) - Cannot be modified (add/remove/set will throw exception)
+        List<String> immutableList = List.of("X", "Y", "Z");
+        
         // List from array (Mutable)
         ArrayList<String> mutable = new ArrayList<>(Arrays.asList("A", "B"));
 
         // 9. BULK OPERATIONS (LLD: e.g., clear all floors in elevator)
+        List<Integer> toAdd = List.of(100, 200);
+        list.addAll(toAdd); // Efficiently add all elements from another collection
         list.clear();
     }
 }

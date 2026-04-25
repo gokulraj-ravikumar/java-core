@@ -20,8 +20,10 @@ public class LinkedListDemo {
         list.add(1, "Python");           // Add at index
         list.get(0);                     // O(n) traversal
         list.set(1, "C#");               // Replace
+        String removed = list.removeFirst();
         list.remove(0);                  // Remove by index
         list.remove("C#");               // Remove by object
+
 
         // 2. QUEUE INTERFACE (FIFO: First-In-First-Out)
         // Best for: BFS, Task Scheduling, Message Queues.
